@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lirah Virtual Assistant</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        h3 {
+            color: #444;
+            margin-top: 25px;
+            margin-bottom: 10px;
+        }
+        
+        ul {
+            margin-bottom: 25px;
+        }
+        
+        li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+        
+        p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+        
+        .content {
+            margin-bottom: 40px;
+        }
+        
+        .note {
+            background: #f0f8ff;
+            border-left: 4px solid #007acc;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Lirah Virtual Assistant</h1>
+        
+        <div class="content">
+            <p>Il nostro assistente virtuale è qui per rispondere alle tue domande.<br>
+            Ecco alcuni esempi che puoi provare:</p>
+            
+            <h3><strong>Se sei un investitore:</strong></h3>
+            <ul>
+                <li>Qual è il modello di business di Lirah?</li>
+                <li>Quali mercati vogliamo raggiungere?</li>
+                <li>Come funziona il programma ambassador?</li>
+            </ul>
+            
+            <h3><strong>Se sei un produttore vitivinicolo:</strong></h3>
+            <ul>
+                <li>Come posso aderire alla piattaforma?</li>
+                <li>Quanto costa partecipare a Lirah?</li>
+                <li>Come gestite la logistica internazionale?</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Codice JavaScript di HeyGen originale -->
+    <script>
+        !function(window){
+            const host="https://labs.heygen.com",
+            url=host+"/guest/streaming-embed?share=eyJxdWFsaXR5IjoiaGlnaCIsImF2YXRhck5hbWUiOiJLYXR5YV9Qcm9mZXNzaW9uYWxMb29rMl9w%0D%0AdWJsaWMiLCJwcmV2aWV3SW1nIjoiaHR0cHM6Ly9maWxlczIuaGV5Z2VuLmFpL2F2YXRhci92My9k%0D%0ANTJmZmExYjQ0N2Q0ZjJmOGViMTY5MTdlN2VjMjIyYV81NTg3MC9wcmV2aWV3X3RhbGtfMS53ZWJw%0D%0AIiwibmVlZFJlbW92ZUJhY2tncm91bmQiOnRydWUsImtub3dsZWRnZUJhc2VJZCI6ImIxZDc5YTgw%0D%0ANzM1ZDRhZmE5YTlmZGQ3YTM5OWRlZjIzIiwidXNlcm5hbWUiOiI5NzRmN2QzNTM1MjQ0YjFlYTJj%0D%0ANTkzNzA3ZjkzM2FhZiJ9&inIFrame=1",
+            clientWidth=document.body.clientWidth,
+            wrapDiv=document.createElement("div");
+            wrapDiv.id="heygen-streaming-embed";
+            
+            const container=document.createElement("div");
+            container.id="heygen-streaming-container";
+            
+            const stylesheet=document.createElement("style");
+            stylesheet.innerHTML=`
+              #heygen-streaming-embed {
+                z-index: 9999;
+                position: fixed;
+                left: 40px;
+                bottom: 40px;
+                width: 200px;
+                height: 200px;
+                border-radius: 50%;
+                border: 2px solid #fff;
+                box-shadow: 0px 8px 24px 0px rgba(0, 0, 0, 0.12);
+                transition: all linear 0.1s;
+                overflow: hidden;
+                opacity: 0;
+                visibility: hidden;
+              }
+              #heygen-streaming-embed.show {
+                opacity: 1;
+                visibility: visible;
+              }
+              #heygen-streaming-embed.expand {
+                ${clientWidth<540?"height: 266px; width: 96%; left: 50%; transform: translateX(-50%);":"height: 366px; width: calc(366px * 16 / 9);"}
+                border: 0;
+                border-radius: 8px;
+              }
+              #heygen-streaming-container {
+                width: 100%;
+                height: 100%;
+              }
+              #heygen-streaming-container iframe {
+                width: 100%;
+                height: 100%;
+                border: 0;
+              }
+            `;
+            
+            const iframe=document.createElement("iframe");
+            iframe.allowFullscreen=!1,
+            iframe.title="Streaming Embed",
+            iframe.role="dialog",
+            iframe.allow="microphone",
+            iframe.src=url;
+            
+            let visible=!1,initial=!1;
+            
+            window.addEventListener("message",(e=>{
+                e.origin===host&&e.data&&e.data.type&&"streaming-embed"===e.data.type&&("init"===e.data.action?(initial=!0,wrapDiv.classList.toggle("show",initial)):"show"===e.data.action?(visible=!0,wrapDiv.classList.toggle("expand",visible)):"hide"===e.data.action&&(visible=!1,wrapDiv.classList.toggle("expand",visible)))
+            })),
+            
+            container.appendChild(iframe),
+            wrapDiv.appendChild(stylesheet),
+            wrapDiv.appendChild(container),
+            document.body.appendChild(wrapDiv)
+        }(globalThis);
+    </script>
+</body>
+</html>
